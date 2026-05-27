@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Task Manager</h1>
+      <button id="darkModeToggle" aria-label="Toggle dark mode">🌙</button>
+    </header>
+
+    <div id="notificationContainer"></div>
+
+    <div id="loadingOverlay" class="hidden">
+      <div class="spinner"></div>
+    </div>
+
+    <section id="taskFormSection">
+      <form id="taskForm">
+        <input type="text" id="taskInput" placeholder="Enter a new task..." required>
+        <select id="categorySelect">
+          <option value="General">General</option>
+        </select>
+        <select id="prioritySelect">
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+        <button type="submit" id="addTaskBtn">+ Add Task</button>
+      </form>
+    </section>
+
+    <section id="controlsSection">
+      <div id="searchArea">
+        <input type="text" id="searchInput" placeholder="Search tasks...">
+      </div>
+      <div id="filterArea">
+        <button class="filter-btn active" data-category="All">All</button>
+        <button class="filter-btn" data-category="General">General</button>
+      </div>
+    </section>
+
+    <section id="statsSection">
+      <span id="totalCount">Total: 0</span>
+      <span id="completedCount">Completed: 0</span>
+      <span id="pendingCount">Pending: 0</span>
+      <button id="exportBtn">Export JSON</button>
+    </section>
+
+    <section id="taskListSection">
+      <ul id="taskList"></ul>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
